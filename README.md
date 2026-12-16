@@ -2,6 +2,8 @@
 
 A dashboard that is built from a JSON file. Users can add, remove and search widgets in each category.
 
+**Live demo:** https://cnapp-eta.vercel.app
+
 Built with React, TypeScript, Redux Toolkit, Tailwind CSS and Vite.
 
 ![Dashboard with four categories](docs/dashboard.png)
