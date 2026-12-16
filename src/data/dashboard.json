@@ -56,7 +56,7 @@
         {
           "id": "runtime-policies",
           "name": "Runtime Policies",
-          "visible": true ,
+          "visible": false,
           "type": "text",
           "text": "18 runtime policies are active across 4 clusters. 3 policies are in audit mode."
         }
