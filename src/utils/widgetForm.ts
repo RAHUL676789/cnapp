@@ -54,8 +54,8 @@ export function toWidgetForm(widget: Widget): WidgetForm {
 
 const isRowFilled = (row: SegmentRow) => Boolean(row.label.trim() || row.value.trim())
 
-export function isWidgetFormEmpty({ name, text, segments }: WidgetForm) {
-  return !name.trim() && !text.trim() && !segments.some(isRowFilled)
+export function isWidgetFormEmpty({ name, type, text, segments }: WidgetForm) {
+  return type === 'text' && !name.trim() && !text.trim() && !segments.some(isRowFilled)
 }
 
 interface ParseOptions {

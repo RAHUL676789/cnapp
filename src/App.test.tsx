@@ -122,6 +122,38 @@ describe('dashboard', () => {
     expect(screen.getByText('Cloud Accounts')).toBeVisible()
   })
 
+  it('shows an error when only the widget type is chosen', async () => {
+    const { user } = renderApp()
+    await user.click(button('Add widget to CWPP Dashboard'))
+    await user.selectOptions(drawer().getByLabelText('Widget type'), 'Donut chart')
+    await user.click(button('Confirm'))
+    expect(drawer().getByRole('alert')).toHaveTextContent('Enter a widget name')
+  })
+
+  it('deletes a custom widget permanently after Confirm, but not after Cancel', async () => {
+    const { user } = renderApp()
+    const openDrawer = () => user.click(button('Add widget to CWPP Dashboard'))
+    await openDrawer()
+    // Only widgets that the user created can be deleted.
+    expect(drawer().queryByRole('button', { name: /^Delete/ })).not.toBeInTheDocument()
+    await user.type(drawer().getByLabelText('Widget name'), 'Pod Restarts')
+    await user.type(drawer().getByLabelText('Widget text'), '7 restarts today')
+    await user.click(button('Confirm'))
+
+    await openDrawer()
+    await user.click(button('Delete Pod Restarts'))
+    await user.click(button('Cancel'))
+    expect(screen.getByText('Pod Restarts')).toBeVisible()
+
+    await openDrawer()
+    await user.click(button('Delete Pod Restarts'))
+    await user.click(button('Confirm'))
+    expect(screen.queryByText('Pod Restarts')).not.toBeInTheDocument()
+
+    await openDrawer()
+    expect(drawer().queryByRole('checkbox', { name: 'Pod Restarts' })).not.toBeInTheDocument()
+  })
+
   it.each([
     { action: 'Cancel', shown: 1 },
     { action: 'Confirm', shown: 0 },
