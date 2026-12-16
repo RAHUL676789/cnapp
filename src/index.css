@@ -37,6 +37,55 @@
   }
 }
 
+/* A small label below icon buttons. The text comes from the data-tooltip attribute. */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + var(--tooltip-gap, 4px));
+  right: 0;
+  z-index: 5;
+  display: none;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  /* There is no background, so a white outline keeps the text readable on top of other content. */
+  text-shadow:
+    0 0 2px white,
+    0 0 2px white,
+    0 0 3px white,
+    0 0 4px white;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-tooltip]:focus-visible::after {
+  display: block;
+}
+
+@media (hover: hover) {
+  /* Wait 1 second, so the label does not flash when the pointer only passes over. */
+  [data-tooltip]:hover::after {
+    display: block;
+    animation: fade-in 150ms 1s backwards;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The open menu is in the same place. */
+[data-tooltip][aria-expanded='true']::after {
+  display: none;
+}
+
 .drawer {
   animation: slide-in 200ms ease-out;
 }

@@ -31,6 +31,7 @@ export function WidgetCard({ widget, onRemove }: WidgetCardProps) {
             type="button"
             onClick={() => setEditing(true)}
             aria-label={`Edit ${name}`}
+            data-tooltip="Edit"
             className={iconButton}
           >
             <Pencil size={14} aria-hidden />
@@ -43,6 +44,7 @@ export function WidgetCard({ widget, onRemove }: WidgetCardProps) {
                 onRemove?.()
               }}
               aria-label={`Remove ${name}`}
+              data-tooltip="Remove"
               className={iconButton}
             >
               <X size={16} aria-hidden />

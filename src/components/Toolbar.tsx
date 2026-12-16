@@ -15,7 +15,7 @@ export function Toolbar({ onAddWidget }: { onAddWidget: () => void }) {
           type="button"
           disabled
           aria-label="Refresh"
-          title="Not available with sample data"
+          data-tooltip="Refresh (not available)"
           className={toolbarButton}
         >
           <RefreshCw size={14} aria-hidden />
@@ -24,7 +24,7 @@ export function Toolbar({ onAddWidget }: { onAddWidget: () => void }) {
         <button
           type="button"
           disabled
-          title="Not available with sample data"
+          data-tooltip="Not available with sample data"
           className={toolbarButton}
         >
           <Clock size={14} aria-hidden className="max-sm:hidden" /> Last 2 days

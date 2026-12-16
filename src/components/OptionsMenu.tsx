@@ -37,6 +37,7 @@ export function OptionsMenu() {
         ref={toggleRef}
         type="button"
         aria-label="More options"
+        data-tooltip="More options"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
         className={toolbarButton}

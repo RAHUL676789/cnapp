@@ -43,7 +43,9 @@ export function Header({ query, searchRef, onQueryChange }: HeaderProps) {
 
         {/* Shown for the layout only: the assignment has no notifications or accounts. */}
         <div className="hidden shrink-0 items-center gap-4 text-xs text-slate-600 sm:flex">
-          <Bell size={16} aria-hidden />
+          <span data-tooltip="Notifications">
+            <Bell size={16} aria-hidden />
+          </span>
           <span className="flex items-center gap-1.5">
             <CircleUserRound size={18} aria-hidden /> Demo User
           </span>

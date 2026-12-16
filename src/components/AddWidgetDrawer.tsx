@@ -93,6 +93,7 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: AddWidgetDrawerP
                   type="button"
                   onClick={() => dispatchDraft(widgetDeleted(widget.id))}
                   aria-label={`Delete ${widget.name}`}
+                  data-tooltip="Delete"
                   className="rounded p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700"
                 >
                   <Trash2 size={16} aria-hidden />

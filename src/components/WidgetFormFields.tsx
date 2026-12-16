@@ -130,6 +130,7 @@ export function WidgetFormFields({ form, error, onChange }: WidgetFormFieldsProp
                     type="button"
                     onClick={() => removeSegment(row.id)}
                     aria-label={`Remove segment ${index + 1}`}
+                    data-tooltip="Remove"
                     className="shrink-0 rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                   >
                     <X size={16} aria-hidden />

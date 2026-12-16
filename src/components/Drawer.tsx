@@ -46,7 +46,8 @@ export function Drawer({ title, submitLabel, onSubmit, onClose, children }: Draw
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded p-1 outline-white hover:bg-white/15"
+            data-tooltip="Close"
+            className="rounded p-1 outline-white [--tooltip-gap:16px] hover:bg-white/15"
           >
             <X size={18} aria-hidden />
           </button>
