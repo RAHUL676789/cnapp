@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', 'Poppins Fallback', system-ui, sans-serif;
+  --color-canvas: #eff4f9;
+  --color-navy: #14147d;
+  --color-ink: #0a1045;
+}
+
+/* Arial with the metrics of Poppins, so the layout does not shift when Poppins loads. */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial');
+  size-adjust: 112.16%;
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* Keep the page still while the drawer is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+}
+
+.drawer {
+  animation: slide-in 200ms ease-out;
+}
+
+.drawer::backdrop {
+  background: rgb(15 23 42 / 55%);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    animation: none;
+  }
+}

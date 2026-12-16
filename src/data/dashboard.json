@@ -1,0 +1,123 @@
+{
+  "categories": [
+    {
+      "id": "cspm",
+      "name": "CSPM Executive Dashboard",
+      "tabLabel": "CSPM",
+      "widgets": [
+        {
+          "id": "cloud-accounts",
+          "name": "Cloud Accounts",
+          "visible": true,
+          "type": "donut",
+          "total": 2,
+          "totalLabel": "Total",
+          "segments": [
+            { "label": "Connected", "value": 2, "color": "#5578ff" },
+            { "label": "Not Connected", "value": 2, "color": "#dfe8ff" }
+          ]
+        },
+        {
+          "id": "cloud-account-risk",
+          "name": "Cloud Account Risk Assessment",
+          "visible": true,
+          "type": "donut",
+          "totalLabel": "Total",
+          "segments": [
+            { "label": "Failed", "value": 1689, "color": "#b91414" },
+            { "label": "Warning", "value": 681, "color": "#fbd02f" },
+            { "label": "Not available", "value": 36, "color": "#c3ccd6" },
+            { "label": "Passed", "value": 7253, "color": "#1aa75c" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cwpp",
+      "name": "CWPP Dashboard",
+      "tabLabel": "CWPP",
+      "widgets": [
+        {
+          "id": "namespace-alerts",
+          "name": "Top 5 Namespace Specific Alerts",
+          "visible": true,
+          "type": "bar",
+          "totalLabel": "Total Alerts",
+          "segments": []
+        },
+        {
+          "id": "workload-alerts",
+          "name": "Workload Alerts",
+          "visible": true,
+          "type": "bar",
+          "totalLabel": "Total Alerts",
+          "segments": []
+        },
+        {
+          "id": "runtime-policies",
+          "name": "Runtime Policies",
+          "visible": true ,
+          "type": "text",
+          "text": "18 runtime policies are active across 4 clusters. 3 policies are in audit mode."
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "name": "Registry Scan",
+      "tabLabel": "Image",
+      "widgets": [
+        {
+          "id": "image-risk",
+          "name": "Image Risk Assessment",
+          "visible": true,
+          "type": "bar",
+          "totalLabel": "Total Vulnerabilities",
+          "segments": [
+            { "label": "Critical", "value": 9, "color": "#6e0d0d" },
+            { "label": "High", "value": 150, "color": "#cf2a1e" },
+            { "label": "Medium", "value": 780, "color": "#ee9336" },
+            { "label": "Low", "value": 496, "color": "#f5c842" },
+            { "label": "Negligible", "value": 35, "color": "#a8a4a4" }
+          ]
+        },
+        {
+          "id": "image-issues",
+          "name": "Image Security Issues",
+          "visible": true,
+          "type": "bar",
+          "total": 2,
+          "totalLabel": "Total Images",
+          "segments": [
+            { "label": "Critical", "value": 2, "color": "#6e0d0d" },
+            { "label": "High", "value": 2, "color": "#cf2a1e" },
+            { "label": "Medium", "value": 2, "color": "#ee9336" },
+            { "label": "Low", "value": 1, "color": "#f5c842" },
+            { "label": "Negligible", "value": 1, "color": "#a8a4a4" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket Overview",
+      "tabLabel": "Ticket",
+      "widgets": [
+        {
+          "id": "open-tickets",
+          "name": "Open Tickets",
+          "visible": true,
+          "type": "text",
+          "text": "12 tickets are open. 4 of them are older than 7 days and need a follow-up."
+        },
+        {
+          "id": "ticket-sla",
+          "name": "SLA Breaches",
+          "visible": false,
+          "type": "text",
+          "text": "2 high-severity tickets missed the 48-hour response target this week."
+        }
+      ]
+    }
+  ]
+}
